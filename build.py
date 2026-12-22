@@ -6,8 +6,8 @@ Usage:
     python3 build.py --serve    build, then preview on http://localhost:8000
 
 src/layout.html wraps every page in src/pages/. A page starts with front matter
-(title and description). In pages and layout, {{email}} and {{mailto}} come from
-the settings below. static/ is copied as is. site/ is generated: do not edit it.
+(title and description). In pages and layout, {{email}}, {{mailto}} and
+{{mailto_gtm}} come from the settings below. static/ is copied as is. site/ is generated: do not edit it.
 """
 
 import html
@@ -26,6 +26,8 @@ BRAND = "DataWave"
 EMAIL = "hello@data-wave.tech"
 DEMO_SUBJECT = "DataWave demo"
 DEMO_BODY = "Company:\nWhich customers do you want to understand better?\nWhere does their data live today?\n"
+GTM_SUBJECT = "Agentic outbound"
+GTM_BODY = "Company:\nWho do you want to sell to?\nHow do you reach them today?\n"
 
 ROOT = Path(__file__).resolve().parent
 SRC, STATIC, OUT = ROOT / "src", ROOT / "static", ROOT / "site"
@@ -53,6 +55,10 @@ def fill(text, values, where):
     return PLACEHOLDER.sub(value, text)
 
 
+def mailto(subject, body):
+    return html.escape(f"mailto:{EMAIL}?subject={quote(subject)}&body={quote(body)}")
+
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -60,7 +66,8 @@ def build():
     layout = (SRC / "layout.html").read_text(encoding="utf-8")
     shared = {
         "email": EMAIL,
-        "mailto": html.escape(f"mailto:{EMAIL}?subject={quote(DEMO_SUBJECT)}&body={quote(DEMO_BODY)}"),
+        "mailto": mailto(DEMO_SUBJECT, DEMO_BODY),
+        "mailto_gtm": mailto(GTM_SUBJECT, GTM_BODY),
         "year": str(date.today().year),
         "site_url": SITE_URL,
     }

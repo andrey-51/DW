@@ -25,7 +25,7 @@ static/                styles, script, fonts and images, copied as they are
 site/                  generated, not stored in Git
 ```
 
-- The contact address and the prefilled demo email are set once, at the top of `build.py`.
+- The contact address and the prefilled emails (demo and outbound) are set once, at the top of `build.py`.
 - The "Follow one customer" examples on the home page live in `static/assets/js/site.js`. The first example is also in `src/pages/index.html`, so the page works without JavaScript.
 
 ## Design

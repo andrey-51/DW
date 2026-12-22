@@ -99,3 +99,42 @@
   tabs.hidden = false;
   open(current);
 })();
+
+// "Review one draft": a line without a source has to go before the draft can be approved.
+(function () {
+  "use strict";
+  var desk = document.getElementById("desk");
+  if (!desk) return;
+  var approve = document.getElementById("desk-approve"), remove = document.getElementById("desk-remove");
+  var reset = document.getElementById("desk-reset"), status = document.getElementById("desk-status");
+  var claims = Array.prototype.slice.call(desk.querySelectorAll("[data-claim]"));
+  var sources = Array.prototype.slice.call(desk.querySelectorAll("[data-source]"));
+  var blocked = status.textContent;
+
+  function select(number) {
+    claims.forEach(function (claim) { claim.classList.toggle("active", claim.dataset.claim === number); });
+    sources.forEach(function (source) { source.classList.toggle("active", source.dataset.source === number); });
+  }
+  function setRemoved(removed) {
+    claims[2].hidden = removed;
+    sources[2].hidden = removed;
+    approve.disabled = !removed;
+    reset.hidden = !removed;
+    status.textContent = removed ? "Every line has a source. Ready for your decision." : blocked;
+  }
+
+  claims.forEach(function (claim) {
+    claim.addEventListener("click", function (event) { event.preventDefault(); select(claim.dataset.claim); });
+  });
+  remove.addEventListener("click", function () { select(""); setRemoved(true); approve.focus(); });
+  approve.addEventListener("click", function () {
+    status.textContent = "Approved. The message goes out in your name.";
+    reset.focus();
+    approve.disabled = true;
+  });
+  reset.addEventListener("click", function () { setRemoved(false); select("3"); claims[2].focus(); });
+
+  remove.hidden = false;
+  desk.querySelector(".desk-actions").hidden = false;
+  select("3");
+})();
