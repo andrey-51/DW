@@ -7,6 +7,10 @@
   --sans: Archivo, "Helvetica Neue", Arial, sans-serif; --radius: 0; --radius-s: 0; --h-weight: 650; --h-track: -.035em;
 }
 h1, h2, .brand { font-stretch: 112%; }
+/* Three headline lines and a lower plot keep the slider on the first screen of a laptop */
+.open-top { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); padding-top: clamp(20px, 2.6vw, 38px); }
+.open h1 { font-size: clamp(2.3rem, 1.2rem + 3.2vw, 4rem); }
+.open .stage { margin-top: clamp(24px, 2.6vw, 36px); }
 .shallow .btn:hover { background: #fff; color: #0c0d10; }
 .shallow { border-bottom: 1px solid #3a3f48; }
 .mock td i, .bars i, .gauge { border-color: transparent; border-radius: 0; }
@@ -16,8 +20,8 @@ h1, h2, .brand { font-stretch: 112%; }
 .readout dt { color: var(--ink-2); font-size: .95rem; }
 .readout dd { font-size: 1.45rem; font-weight: 650; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .readout .ready { color: var(--course); }
-.plot { margin: 34px 0 0 36px; }
-.plot-area { position: relative; height: clamp(300px, 28vw, 400px); border-bottom: 2px solid var(--ink); }
+.plot { margin: 26px 0 0 36px; }
+.plot-area { position: relative; height: clamp(290px, 23vw, 340px); border-bottom: 2px solid var(--ink); }
 .plot-area svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; }
 .plot-area path { vector-effect: non-scaling-stroke; }
 .plot .grid { stroke: #dfe2e7; }
@@ -31,7 +35,7 @@ h1, h2, .brand { font-stretch: 112%; }
 .plot .cursor { position: absolute; left: var(--at); top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ink); }
 .plot .scale span { position: absolute; right: 100%; margin: 0 10px -10px 0; color: var(--ink-2); font-size: .9rem; line-height: 20px; }
 .plot input { display: block; width: calc(100% + 16px); height: 44px; margin: 0 -8px; accent-color: #d81e1e; cursor: ew-resize; }
-.days { display: flex; color: var(--ink-2); font-size: .95rem; }
+.days { display: flex; max-width: none; color: var(--ink-2); font-size: .95rem; }
 .days span { flex: 1; }
 .plot .hint { margin-top: 12px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -55,5 +59,7 @@ h1, h2, .brand { font-stretch: 112%; }
 .groups i { width: var(--size); height: 34px; background: var(--c); }
 .groups b { font-size: 1.25rem; font-weight: 650; }
 .two .hint { margin-top: 12px; }
+@media (max-height: 800px) and (min-width: 1000px) { .plot-area { height: 264px; } }
+@media (max-width: 820px) { .open-top { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 900px) { .plot-area p.event { display: none; } .readout, .why { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .plot { margin-left: 30px; } .readout dd { font-size: 1.2rem; } .change p { grid-template-columns: 7.2rem minmax(0, 1fr) 3.2rem; gap: 10px; font-size: .95rem; } }
