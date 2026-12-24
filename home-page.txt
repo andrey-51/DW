@@ -12,4 +12,4 @@
 #
 # See all of them at https://data-wave.tech/preview/
 
-chart
+record
