@@ -6,6 +6,8 @@ Source of [data-wave.tech](https://data-wave.tech). A small static site: no fram
 
 Every push to `main` runs `.github/workflows/pages.yml`, which builds the site and publishes it on GitHub Pages in a minute or two. Progress shows in the **Actions** tab. If the build finds a broken link, the live site stays as it was.
 
+**If the live site shows this README, or "Site not found":** open [Settings, Pages](https://github.com/andrey-51/DW/settings/pages). **Source** must be **GitHub Actions**, not "Deploy from a branch", and **Custom domain** must be `data-wave.tech`. Then open the latest "Deploy to GitHub Pages" run in the **Actions** tab and press **Re-run all jobs**. Making the repository private switches Pages off on the free plan.
+
 ## Changing the home page
 
 Six home pages are ready. One file decides which is live:
