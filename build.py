@@ -2,12 +2,18 @@
 """Build the DataWave website: render src/ into site/.
 
 Usage:
-    python3 build.py            build, then check every internal link
-    python3 build.py --serve    build, then preview on http://localhost:8000
+    python3 build.py                   build, then check every internal link
+    python3 build.py --serve           build, then preview on http://localhost:8000
+    python3 build.py --home console    build with another home page than home-page.txt names
 
-src/layout.html wraps every page in src/pages/. A page starts with front matter
-(title and description). In pages and layout, {{email}}, {{mailto}} and
-{{mailto_gtm}} come from the settings below. static/ is copied as is. site/ is generated: do not edit it.
+home-page.txt names the live home page. Each file in src/home/ is one, with a
+matching stylesheet in static/assets/css/designs/ that restyles the other pages
+too. All of them are also built under /preview/, hidden from search engines.
+
+src/layout.html wraps every page. A page starts with front matter: title and
+description, for a home page also font, color and script. {{email}}, {{mailto}}
+and {{mailto_gtm}} come from the settings below, any other {{name}} from the file
+with that name in src/parts/. static/ is copied as is. site/ is generated.
 """
 
 import html
@@ -31,6 +37,8 @@ GTM_BODY = "Company:\nWho do you want to sell to?\nHow do you reach them today?\
 
 ROOT = Path(__file__).resolve().parent
 SRC, STATIC, OUT = ROOT / "src", ROOT / "static", ROOT / "site"
+HOME_FILE = ROOT / "home-page.txt"
+UNLISTED = ("404", "preview")  # built, but kept out of the sitemap and search engines
 FRONT_MATTER = re.compile(r"\A<!--\n(.*?)\n-->\n", re.S)
 PLACEHOLDER = re.compile(r"{{(\w+)}}")
 
@@ -59,6 +67,22 @@ def mailto(subject, body):
     return html.escape(f"mailto:{EMAIL}?subject={quote(subject)}&body={quote(body)}")
 
 
+def choose_home(homes):
+    """The design named in home-page.txt, or after --home on the command line."""
+    if "--home" in sys.argv:
+        name = (sys.argv + [""])[sys.argv.index("--home") + 1]
+    else:
+        lines = [line.strip() for line in HOME_FILE.read_text(encoding="utf-8").splitlines()]
+        names = [line for line in lines if line and not line.startswith("#")]
+        if len(names) != 1:
+            sys.exit(f"{HOME_FILE.name}: keep exactly one line without '#', found {len(names)}")
+        name = names[0]
+    name = name.lower()
+    if name not in homes:
+        sys.exit(f"{HOME_FILE.name}: no design called '{name}'. Choose one of: {', '.join(sorted(homes))}")
+    return name
+
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -71,29 +95,45 @@ def build():
         "year": str(date.today().year),
         "site_url": SITE_URL,
     }
-    public = []
-    for source in sorted((SRC / "pages").glob("*.html")):
+    for part in (SRC / "parts").glob("*.html"):
+        shared[part.stem.replace("-", "_")] = part.read_text(encoding="utf-8").strip()
+    homes = {path.stem: path for path in (SRC / "home").glob("*.html")}
+    live = choose_home(homes)
+    public = ["/"]
+
+    def render(source, path, target, design, listed=True):
+        """Write one page. `design` names the home page whose look it takes."""
         meta, body = parse_page(source)
-        name = source.stem
-        path = "/" if name == "index" else f"/{name}/"
-        target = OUT / ("index.html" if name == "index" else "404.html" if name == "404" else f"{name}/index.html")
-        robots = ""
-        if name == "404":
-            robots = '<meta name="robots" content="noindex">'
-        else:
-            public.append(path)
+        look = parse_page(homes[design])[0]
+        styles = [f"designs/{name}.css" for name in ("technical", design) if design != "chart"]
+        script = f'<script src="/assets/js/home/{design}.js" defer></script>' if meta.get("script") else ""
         values = shared | {
-            "title": html.escape(meta["title"] if name == "index" else f"{meta['title']} | {BRAND}"),
+            "title": html.escape(meta["title"] if source.parent.name == "home" else f"{meta['title']} | {BRAND}"),
             "description": html.escape(meta["description"]),
-            "url": SITE_URL + path,
-            "robots": robots,
-            "page": name,
+            "address": f'<link rel="canonical" href="{SITE_URL}{path}">\n  <meta property="og:url" content="{SITE_URL}{path}">'
+                       if listed else '<meta name="robots" content="noindex">',
+            "design": design,
+            "font": look["font"],
+            "theme_color": look["color"],
+            "styles": "".join(f'\n  <link rel="stylesheet" href="/assets/css/{name}">' for name in styles),
+            "scripts": script,
             "content": fill(body.strip(), shared, source.name),
         }
         page = fill(layout, values, "layout.html")
         page = page.replace(f'<a href="{path}">', f'<a href="{path}" aria-current="page">')
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page, encoding="utf-8")
+
+    render(homes[live], "/", OUT / "index.html", live)
+    for name, source in homes.items():
+        render(source, f"/preview/{name}/", OUT / "preview" / name / "index.html", name, listed=False)
+    for source in sorted((SRC / "pages").glob("*.html")):
+        name = source.stem
+        listed = name not in UNLISTED
+        target = OUT / "404.html" if name == "404" else OUT / name / "index.html"
+        render(source, f"/{name}/", target, live, listed)
+        if listed:
+            public.append(f"/{name}/")
     urls = "\n".join(f"  <url><loc>{SITE_URL}{p}</loc></url>" for p in public)
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -102,7 +142,7 @@ def build():
     errors = check_links()
     if errors:
         sys.exit("\n".join(errors))
-    print(f"Built {len(public)} pages and a 404 page into site/, links OK")
+    print(f"Built {len(public)} pages with the '{live}' home page, plus {len(homes)} previews. Links OK")
 
 
 class Links(HTMLParser):

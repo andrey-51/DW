@@ -1,0 +1,94 @@
+<!--
+title: DataWave: know which customer is ready to buy
+description: DataWave is an AI-native customer data platform. It joins website, call centre, CRM and point-of-sale records into one profile per customer, then scores who is ready to buy.
+font: geist.woff2
+color: #ffffff
+script: yes
+-->
+<section class="open">
+  <div class="wrap">
+    <div class="open-top">
+      <h1>Every event updates one customer record</h1>
+      <div>
+        <p class="lead">DataWave is an AI-native customer data platform. It matches website, call centre, CRM and till events to one person, scores how ready they are to buy, then triggers the next step.</p>
+        <p class="actions"><a class="btn" href="{{mailto}}">Book a demo</a> <a class="text-link" href="#modules">What each module reads and writes</a></p>
+      </div>
+    </div>
+
+    <div class="stage stream" id="stream">
+      <div class="stream-in">
+        <h2>Events in</h2>
+        <ol>
+          <li><button type="button" aria-pressed="false"><time>Mon 09:14</time><span><b>Website</b>Views three-bedroom floor plans</span><strong>+18</strong></button></li>
+          <li><button type="button" aria-pressed="false"><time>Wed 20:41</time><span><b>Website, on a phone</b>Uses the mortgage calculator, leaves an email</span><strong>+23</strong></button></li>
+          <li><button type="button" aria-pressed="false"><time>Thu 11:05</time><span><b>Call centre</b>Asks about handover dates</span><strong>+26</strong></button></li>
+          <li><button type="button" aria-pressed="true"><time>Sat 16:22</time><span><b>Website</b>Third visit in one day</span><strong>+21</strong></button></li>
+        </ol>
+        <p class="hint">Pick an event to see what it changed. Sample data, illustrative field names.</p>
+      </div>
+      <div class="stream-out">
+        <h2>Record out</h2>
+        <div class="json" aria-live="polite">
+          <p class="brace">{</p>
+          <p data-field="id">"id": <span>"cust_48201"</span>,</p>
+          <p data-field="name">"name": <span>"Elena Marsh"</span>,</p>
+          <p data-field="cookie">"cookie": <span>"7f3a-c1e9"</span>,</p>
+          <p data-field="email">"email": <span>"e.marsh@example.com"</span>,</p>
+          <p data-field="phone">"phone": <span>"+44 20 7946 0142"</span>,</p>
+          <p data-field="last_event" class="new">"last_event": <span>"third_visit_today"</span>,</p>
+          <p data-field="readiness" class="new">"readiness": <span>88</span>,</p>
+          <p data-field="next_step" class="new">"next_step": <span>"alert_sales_manager"</span></p>
+          <p class="brace">}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band shallow" id="modules">
+  <div class="wrap">
+    <h2 class="big">Six modules read and write<br>the same record</h2>
+    <table class="spec">
+      <thead><tr><th scope="col">Module</th><th scope="col">Reads</th><th scope="col">Writes</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Profiles</th><td>Site events, calls, CRM records, till receipts</td><td>One permanent ID per customer</td></tr>
+        <tr><th scope="row">Segments</th><td>Any attribute or action on the record</td><td>Group membership, updated in real time</td></tr>
+        <tr><th scope="row">Scoring</th><td>Behaviour, your points, predictive models</td><td>Readiness to buy, churn risk</td></tr>
+        <tr><th scope="row">Journeys</th><td>Triggers, thresholds, waiting times</td><td>Email, SMS, push, sales alert</td></tr>
+        <tr><th scope="row">Website</th><td>Segment membership</td><td>Banners, sections, pop-ups, recommendations</td></tr>
+        <tr><th scope="row">Analytics</th><td>Campaigns, channels, control groups</td><td>Dashboards, RFM, ABC and XYZ analysis</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2 class="h-mid">Install it where your data already is</h2>
+      <p>DataWave can run on your own servers, so customer records do not have to leave them.</p>
+      <ul class="rows">
+        <li><b>API keys</b> to send events in and pull records out</li>
+        <li><b>Role-based access</b> for every user</li>
+        <li><b>Event log</b> of what each user did</li>
+        <li><b>Separate modules</b>, so you take only what you need</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="h-mid">What it changed for clients</h2>
+      <p>Results after launch. Client names are withheld. <a href="/results/">Read the four projects</a></p>
+      <ul class="rows big-rows">
+        <li><span><b>Property developer</b>Inflow of target buyers</span><strong>+70%</strong></li>
+        <li><span><b>Hypermarket chain</b>Customer churn</span><strong>−20%</strong></li>
+        <li><span><b>Cosmetics manufacturer</b>Purchase frequency</span><strong>+30%</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band tight shallow cta">
+  <div class="wrap">
+    <h2 class="big">See the record your own events would build</h2>
+    <a class="btn" href="{{mailto}}">Book a demo</a>
+  </div>
+</section>

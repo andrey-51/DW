@@ -5,22 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{title}}</title>
   <meta name="description" content="{{description}}">
-  {{robots}}
-  <link rel="canonical" href="{{url}}">
+  {{address}}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DataWave">
   <meta property="og:title" content="{{title}}">
   <meta property="og:description" content="{{description}}">
-  <meta property="og:url" content="{{url}}">
-  <meta property="og:image" content="{{site_url}}/assets/img/og.png">
+  <meta property="og:image" content="{{site_url}}/assets/img/{{design}}/og.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-  <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css">
+  <meta name="theme-color" content="{{theme_color}}">
+  <link rel="icon" href="/assets/img/{{design}}/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/{{design}}/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/{{font}}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">{{styles}}
 </head>
-<body class="page-{{page}}">
+<body class="design-{{design}}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top wrap">
   <a class="brand" href="/" aria-label="DataWave home"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M2 17c5-11 9-11 13-2s8 7 12-8"/><circle cx="28" cy="6" r="4.5"/></svg>DataWave</a>
@@ -50,5 +48,6 @@
   </div>
 </footer>
 <script src="/assets/js/site.js" defer></script>
+{{scripts}}
 </body>
 </html>

@@ -1,0 +1,46 @@
+/* C. Inside your perimeter */
+@font-face { font-family: Inter; src: url("../../fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Inter Tight"; src: url("../../fonts/inter-tight.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --ink: #0b2a24; --ink-2: #41605a; --line: #a9c3b4; --water-1: #f2f8e6; --water-2: #e6f5c8; --water-3: #d3eaa8; --land: #e6f5c8; --course: #b5341f;
+  --btn: #00463c; --btn-hover: #b5341f; --band: #00463c; --band-ink: #fff; --band-btn: #e6f5c8; --band-btn-ink: #00332b; --head-bg: #00463c; --head-ink: #fff; --head-btn: #e6f5c8; --head-btn-ink: #00332b;
+  --bar-1: #00463c; --bar-2: #6fa18a; --bar-3: #c4dcc2; --foot: #00332b; --foot-ink: #c9dccf;
+  --sans: Inter, "Helvetica Neue", Arial, sans-serif; --radius: 5px; --radius-s: 4px; --rule: #7fa38c; --h-weight: 700; --h-track: -.03em;
+}
+h1, h2, h3, .brand, .foot-line, .modules dt, .roles tbody th, .fig-row strong, .case dd { font-family: "Inter Tight", Inter, sans-serif; }
+.top .btn:hover, .open .btn:hover, .hero .hero-text .btn:hover, .shallow .btn:hover { background: #fff; color: #00332b; }
+
+.flow { display: block; width: 100%; height: auto; font-family: var(--sans); font-size: 16px; }
+.flow .edge { fill: #0a5a4e; stroke: #e6f5c8; stroke-width: 2; stroke-dasharray: 7 6; }
+.flow .in { fill: none; stroke: #e6f5c8; stroke-width: 2; }
+.flow .out { fill: none; stroke: #ff9a88; stroke-width: 2; }
+.flow .source { fill: #00463c; stroke: #9cc4a8; }
+.flow .module { fill: #e6f5c8; }
+.flow .core { fill: #fff; }
+.flow .sent { fill: #00332b; stroke: #ff9a88; }
+.flow text { fill: #fff; }
+.flow .dark { fill: #00332b; }
+.flow .bold { font-weight: 700; }
+.flow .coral { fill: #ff9a88; font-weight: 700; }
+.flow-list { display: none; }
+.flow-list > div { padding: 20px; border: 2px dashed #e6f5c8; border-radius: var(--radius); background: #0a5a4e; }
+.flow-list > div + div { margin-top: 34px; border: 1px solid #ff9a88; background: #00332b; position: relative; }
+.flow-list > div + div::before { content: ""; position: absolute; left: 50%; top: -34px; height: 33px; border-left: 2px solid #ff9a88; }
+.flow-list h2 { font-size: 1.15rem; letter-spacing: 0; }
+.flow-list div + div h2 { color: #ff9a88; }
+.flow-list ol, .flow-list ul { padding: 0; list-style: none; }
+.flow-list li { margin-top: 10px; padding-top: 10px; border-top: 1px solid #5f9483; }
+.flow-list b { display: block; }
+
+.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 5vw, 64px); margin-top: clamp(28px, 3.4vw, 44px); }
+.faq div { padding: 22px 0 28px; border-top: 2px solid #00463c; }
+.faq dt { font: 700 1.4rem/1.2 "Inter Tight", Inter, sans-serif; letter-spacing: -.015em; }
+.faq dd { margin-top: 10px; max-width: 54ch; }
+.columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 56px; margin-top: clamp(28px, 3.4vw, 44px); }
+.columns h3 { padding-bottom: 14px; border-bottom: 2px solid #00463c; font-size: 1.4rem; }
+.columns p { padding: 12px 0; border-top: 1px solid var(--rule); }
+.columns p:first-of-type { border: 0; }
+.columns strong { font: 700 1.8rem/1.2 "Inter Tight", Inter, sans-serif; letter-spacing: -.02em; }
+.columns p:first-of-type strong { display: block; font-size: clamp(3.4rem, 5.4vw, 4.75rem); line-height: 1; letter-spacing: -.03em; }
+@media (max-width: 1000px) { .flow { display: none; } .flow-list { display: block; } }
+@media (max-width: 820px) { .faq, .columns { grid-template-columns: minmax(0, 1fr); } }

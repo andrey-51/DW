@@ -1,0 +1,86 @@
+<!--
+title: DataWave: know which customer is ready to buy
+description: DataWave is an AI-native customer data platform. It joins website, call centre, CRM and point-of-sale records into one profile per customer, then scores who is ready to buy.
+font: host-grotesk.woff2
+color: #1d2fd6
+script: yes
+-->
+<section class="open">
+  <div class="wrap">
+    <div class="open-top">
+      <h1>Five systems, one customer</h1>
+      <div>
+        <p class="lead">DataWave is an AI-native customer data platform. It finds the records that belong to the same person, joins them under one ID and scores how ready that person is to buy.</p>
+        <p class="actions"><a class="btn" href="{{mailto}}">Book a demo</a> <a class="text-link" href="/platform/">See the platform</a></p>
+      </div>
+    </div>
+
+    <div class="stage matcher" id="matcher">
+      <div class="matcher-top">
+        <div class="switch" role="group" aria-label="Show the records" hidden><button type="button" data-view="raw" aria-pressed="false">Raw records</button><button type="button" data-view="matched" aria-pressed="true">Matched</button></div>
+        <p class="count" aria-live="polite">40 customers, each with one ID</p>
+        <p class="sample">Sample data</p>
+      </div>
+      <p class="systems" aria-hidden="true"><span>Website</span><span>Mobile app</span><span>Call centre</span><span>CRM</span><span>Till</span></p>
+{{identity_matrix}}
+      <p class="key">Each line is one customer. Squares mark where a record was found, left to right: website, mobile app, call centre, CRM, till.</p>
+      <ul class="example">
+        <li><b>In white: Elena Marsh, ID 48201</b></li>
+        <li>Website cookie 7f3a-c1e9</li>
+        <li>CRM contact e.marsh@example.com</li>
+        <li>Till, loyalty card LC 4471 0936</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="big">Records join where<br>identifiers meet</h2>
+    <ol class="joins">
+      <li><span>Cookie<b>7f3a-c1e9</b></span><span>Email<b>e.marsh@example.com</b></span><p>The visitor leaves an email on the website</p></li>
+      <li><span>Email<b>e.marsh@example.com</b></span><span>Phone<b>+44 20 7946 0142</b></span><p>The CRM holds both for the same contact</p></li>
+      <li><span>Phone<b>+44 20 7946 0142</b></span><span>Loyalty card<b>LC 4471 0936</b></span><p>The card was registered with that number</p></li>
+    </ol>
+    <p class="result">Result: one permanent ID that holds every later event.</p>
+  </div>
+</section>
+
+<section class="band land">
+  <div class="wrap">
+    <h2 class="big">Then every team works<br>from the same person</h2>
+    <dl class="uses">
+      <div><dt>Score</dt><dd>Rank customers by readiness to buy and by risk of churn.</dd></div>
+      <div><dt>Segment</dt><dd>Group them by any attribute or action. Groups update in real time.</dd></div>
+      <div><dt>Message</dt><dd>Start email, SMS, push or a sales alert when a rule is met.</dd></div>
+      <div><dt>Personalise</dt><dd>Change banners, sections and recommendations for each group.</dd></div>
+      <div><dt>Reward</dt><dd>Run tiers, points and promo codes from the same record.</dd></div>
+      <div><dt>Measure</dt><dd>Compare campaigns, channels and control groups.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="big">Results after launch</h2>
+      <p>Client names are withheld. <a href="/results/">Read the four projects</a></p>
+    </div>
+    <div class="four">
+      <p><strong>+70%</strong><b>Inflow of target buyers</b>Property developer</p>
+      <p><strong>−20%</strong><b>Customer churn</b>Hypermarket chain</p>
+      <p><strong>+30%</strong><b>Purchase frequency</b>Cosmetics manufacturer</p>
+      <p><strong>−22%</strong><b>Customer churn</b>Retail bank</p>
+    </div>
+  </div>
+</section>
+
+<section class="band tight shallow cta">
+  <div class="wrap">
+    <div>
+      <h2 class="big">Match records on your own servers</h2>
+      <p>DataWave can be installed in your infrastructure, so customer records do not have to leave it. Role-based access and an event log cover every user.</p>
+    </div>
+    <a class="btn" href="{{mailto}}">Book a demo</a>
+  </div>
+</section>

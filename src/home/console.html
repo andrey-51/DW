@@ -1,0 +1,99 @@
+<!--
+title: DataWave: know which customer is ready to buy
+description: DataWave is an AI-native customer data platform. It joins website, call centre, CRM and point-of-sale records into one profile per customer, then scores who is ready to buy.
+font: ibm-plex-sans.woff2
+color: #14171c
+script: yes
+-->
+<section class="open">
+  <div class="wrap">
+    <div class="open-top">
+      <h1>Your sales queue, ranked by who is ready to buy</h1>
+      <div>
+        <p class="lead">DataWave is an AI-native customer data platform. It joins website, call centre, CRM and till records into one profile per customer, scores each one and alerts your team at the right moment.</p>
+        <p class="actions"><a class="btn" href="{{mailto}}">Book a demo</a> <a class="text-link" href="/platform/">See the platform</a></p>
+      </div>
+    </div>
+
+    <div class="stage queue" id="queue">
+      <div class="queue-top"><h2>Lead queue</h2><p>Alert threshold 80</p><p>Sample data</p></div>
+      <div class="queue-body">
+        <ol>
+          <li><button type="button" aria-pressed="true"><strong>88</strong><span class="lead-name"><b>Elena Marsh</b><span>Third visit today</span></span><i class="meter" style="--v:88%" aria-hidden="true"></i></button></li>
+          <li><button type="button" aria-pressed="false"><strong>61</strong><span class="lead-name"><b>James Okafor</b><span>Asked for a price list</span></span><i class="meter" style="--v:61%" aria-hidden="true"></i></button></li>
+          <li><button type="button" aria-pressed="false"><strong>52</strong><span class="lead-name"><b>Lucia Bianchi</b><span>Returned after a month</span></span><i class="meter" style="--v:52%" aria-hidden="true"></i></button></li>
+          <li><button type="button" aria-pressed="false"><strong>34</strong><span class="lead-name"><b>Peter Novak</b><span>Opened an email</span></span><i class="meter" style="--v:34%" aria-hidden="true"></i></button></li>
+          <li><button type="button" aria-pressed="false"><strong>12</strong><span class="lead-name"><b>Unknown visitor</b><span>First page view</span></span><i class="meter" style="--v:12%" aria-hidden="true"></i></button></li>
+        </ol>
+        <div class="lead-card" aria-live="polite">
+          <div class="lead-who"><div><h2>Elena Marsh</h2><p>Three-bedroom homes, decision stage</p></div><strong>88</strong></div>
+          <div>
+            <h3>What built the score</h3>
+            <dl>
+              <div><dt>Viewed three-bedroom floor plans</dt><dd>+18</dd></div>
+              <div><dt>Used the mortgage calculator, left an email</dt><dd>+23</dd></div>
+              <div><dt>Asked the call centre about handover dates</dt><dd>+26</dd></div>
+              <div><dt>Third visit in one day</dt><dd>+21</dd></div>
+            </dl>
+          </div>
+          <p class="lead-next"><b>Next step</b> <span>Call today. The full history is attached.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band shallow">
+  <div class="wrap">
+    <h2 class="big">What happens when<br>a score passes 80</h2>
+    <ol class="times">
+      <li><time>16:22</time><b>The event arrives.</b> A known customer opens the site for the third time today.</li>
+      <li><time>16:22</time><b>The profile updates.</b> The visit joins earlier calls and forms, then the score moves to 88.</li>
+      <li><time>16:23</time><b>The rule runs.</b> The sales manager gets an alert with the stage, interests and contact details.</li>
+      <li><time>16:40</time><b>The result returns.</b> The call is logged on the profile and counts towards the next score.</li>
+    </ol>
+    <p class="hint">Example journey with sample times. You set the points, the threshold and the steps in a visual editor, without code.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="big">Results after launch</h2>
+      <p>Client names are withheld. <a href="/results/">Read the four projects</a></p>
+    </div>
+    <div class="figures">
+      <div class="fig-row">
+        <h3>Property developer</h3>
+        <p><strong>+70%</strong> inflow of target buyers</p>
+        <p><strong>−30%</strong> time to first purchase</p>
+        <p><strong>+8%</strong> sales volume</p>
+      </div>
+      <div class="fig-row">
+        <h3>Hypermarket chain</h3>
+        <p><strong>−20%</strong> customer churn</p>
+        <p><strong>+12%</strong> basket value</p>
+        <p><strong>+8%</strong> units per basket</p>
+      </div>
+      <div class="fig-row">
+        <h3>Retail bank</h3>
+        <p><strong>−22%</strong> customer churn</p>
+        <p><strong>+7%</strong> product sales</p>
+        <p><strong>+5%</strong> card spending</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tight land">
+  <div class="wrap two">
+    <div>
+      <h2 class="big">Run it on your own servers</h2>
+      <p>Customer records do not have to leave your infrastructure. Role-based access and an event log cover every user. An API links your CRM, website, app and tills.</p>
+    </div>
+    <div>
+      <p class="lead">Bring one queue your team works today. The demo uses your example.</p>
+      <p class="actions"><a class="btn" href="{{mailto}}">Book a demo</a></p>
+    </div>
+  </div>
+</section>

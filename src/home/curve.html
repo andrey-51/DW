@@ -1,0 +1,116 @@
+<!--
+title: DataWave: know which customer is ready to buy
+description: DataWave is an AI-native customer data platform. It joins website, call centre, CRM and point-of-sale records into one profile per customer, then scores who is ready to buy.
+font: archivo.woff2
+color: #ffffff
+script: yes
+-->
+<section class="open">
+  <div class="wrap">
+    <div class="open-top">
+      <h1>See the moment a customer becomes ready to buy</h1>
+      <div>
+        <p class="lead">DataWave is an AI-native customer data platform. It turns website, call centre, CRM and till records into one score per customer. When the score passes your line, your team knows.</p>
+        <p class="actions"><a class="btn" href="{{mailto}}">Book a demo</a> <a class="text-link" href="/platform/">See the platform</a></p>
+      </div>
+    </div>
+
+    <div class="stage" id="curve" style="--at:96.33%">
+      <dl class="readout" aria-live="polite">
+        <div><dt>Time</dt><dd data-out="time">Sat 18:43</dd></div>
+        <div><dt>Readiness to buy</dt><dd data-out="score" class="ready">88 of 100</dd></div>
+        <div><dt>Known as</dt><dd data-out="name">Elena Marsh</dd></div>
+        <div><dt>Next step</dt><dd data-out="next">Call today</dd></div>
+      </dl>
+      <div class="plot">
+        <div class="plot-area">
+          <div class="scale" aria-hidden="true"><span style="bottom:0%">0</span><span style="bottom:25%">25</span><span style="bottom:50%">50</span><span style="bottom:75%">75</span><span style="bottom:100%">100</span></div>
+          <svg aria-hidden="true" viewBox="0 0 600 100" preserveAspectRatio="none"><path class="grid" d="M0 0H600M0 25H600M0 50H600M0 75H600M100 0V100M200 0V100M300 0V100M400 0V100M500 0V100"/><path class="rest" d="M0 100H38.5V82H286.2V59H346.2V33H568.2V12H600"/></svg>
+          <svg class="seen" role="img" aria-label="Readiness score from Monday to Saturday: 18 after a page view, 41 after the calculator, 67 after a call, 88 after the third visit in a day. The alert line is 80." viewBox="0 0 600 100" preserveAspectRatio="none"><path class="under" d="M0 100H38.5V82H286.2V59H346.2V33H568.2V12H600V100H0Z"/><path class="run" d="M0 100H38.5V82H286.2V59H346.2V33H568.2V12H600"/></svg>
+          <span class="alert" aria-hidden="true"></span>
+          <p style="left:0;bottom:calc(80% + 6px)"><b>Alert line, 80</b></p>
+          <p class="event" style="left:7.2%;bottom:calc(18% + 8px)"><b>+18</b> Views floor plans</p>
+          <p class="event" style="right:53.1%;bottom:calc(41% + 8px)"><b>+23</b> Mortgage calculator, email</p>
+          <p class="event" style="left:58.5%;bottom:calc(67% + 8px)"><b>+26</b> Calls about handover</p>
+          <p class="event" style="right:6.1%;bottom:calc(88% + 8px)"><b>+21</b> Third visit today</p>
+          <span class="cursor" aria-hidden="true"></span>
+        </div>
+        <label class="sr" for="when">Move through the week</label>
+        <input id="when" type="range" min="0" max="600" value="578" hidden>
+        <p class="days" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></p>
+        <p class="hint">Drag through the week to see what was known at each moment. Sample data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tight land">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="big">Every point has a reason</h2>
+      <p>You decide which behaviour counts and how much. Predictive models add the likelihood of a purchase and the risk of churn.</p>
+    </div>
+    <div class="stack" aria-hidden="true"><i style="--n:18;--c:#7d1010"></i><i style="--n:23;--c:#a81616"></i><i style="--n:26;--c:#d81e1e"></i><i style="--n:21;--c:#0c0d10"></i><i style="--n:12;--c:#dfe2e7"></i></div>
+    <ol class="why">
+      <li style="--c:#7d1010"><strong>+18</strong><b>Views three-bedroom floor plans</b><span>Website, Mon 09:14</span></li>
+      <li style="--c:#a81616"><strong>+23</strong><b>Uses the mortgage calculator, leaves an email</b><span>Website on a phone, Wed 20:41</span></li>
+      <li style="--c:#d81e1e"><strong>+26</strong><b>Asks about handover dates</b><span>Call centre, Thu 11:05</span></li>
+      <li style="--c:#0c0d10"><strong>+21</strong><b>Third visit in one day</b><span>Website, Sat 16:22</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2 class="big">Results after launch, by project</h2>
+      <p>Change in each measure. For churn and for the time to a first purchase, a fall is the goal. Client names are withheld. <a href="/results/">Read the four projects</a></p>
+      <h3 class="h-sub">Test it on your own customers</h3>
+      <p>Hold a random control group out of all communication for as long as you choose. Compare what both groups spend. The gap is the effect of your campaigns.</p>
+      <div class="groups">
+        <span>Contacted</span><i style="--size:100%;--c:#d81e1e" aria-hidden="true"></i><b>€46</b>
+        <span>Control group</span><i style="--size:80.4%;--c:#aeb4be" aria-hidden="true"></i><b>€37</b>
+      </div>
+      <p class="hint">Average spend per customer, sample data</p>
+    </div>
+    <div>
+      <div class="change">
+        <h3>Property developer</h3>
+        <p><span>Inflow of target buyers</span><i style="--from:36.36%;--size:63.64%" aria-hidden="true"></i><strong>+70%</strong></p>
+        <p><span>Time to first purchase</span><i style="--from:9.09%;--size:27.27%" aria-hidden="true"></i><strong>−30%</strong></p>
+        <p><span>Sales volume</span><i style="--from:36.36%;--size:7.27%" aria-hidden="true"></i><strong>+8%</strong></p>
+      </div>
+      <div class="change">
+        <h3>Hypermarket chain</h3>
+        <p><span>Customer churn</span><i style="--from:18.18%;--size:18.18%" aria-hidden="true"></i><strong>−20%</strong></p>
+        <p><span>Basket value</span><i style="--from:36.36%;--size:10.91%" aria-hidden="true"></i><strong>+12%</strong></p>
+        <p><span>Units per basket</span><i style="--from:36.36%;--size:7.27%" aria-hidden="true"></i><strong>+8%</strong></p>
+      </div>
+      <div class="change">
+        <h3>Cosmetics manufacturer</h3>
+        <p><span>Time to first purchase</span><i style="--from:0.00%;--size:36.36%" aria-hidden="true"></i><strong>−40%</strong></p>
+        <p><span>Purchase frequency</span><i style="--from:36.36%;--size:27.27%" aria-hidden="true"></i><strong>+30%</strong></p>
+        <p><span>Basket value</span><i style="--from:36.36%;--size:18.18%" aria-hidden="true"></i><strong>+20%</strong></p>
+      </div>
+      <div class="change">
+        <h3>Retail bank</h3>
+        <p><span>Customer churn</span><i style="--from:16.36%;--size:20.00%" aria-hidden="true"></i><strong>−22%</strong></p>
+        <p><span>Product sales</span><i style="--from:36.36%;--size:6.36%" aria-hidden="true"></i><strong>+7%</strong></p>
+        <p><span>Card spending</span><i style="--from:36.36%;--size:4.55%" aria-hidden="true"></i><strong>+5%</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tight shallow">
+  <div class="wrap two">
+    <div>
+      <h2 class="big">Run it where your data already is</h2>
+      <p>DataWave can be installed on your own servers. Take only the modules you need and connect them to your CRM, website, app and tills through an API.</p>
+    </div>
+    <div>
+      <p class="lead">Bring one group of customers and one question about them. The demo uses your case.</p>
+      <p class="actions"><a class="btn" href="{{mailto}}">Book a demo</a></p>
+    </div>
+  </div>
+</section>

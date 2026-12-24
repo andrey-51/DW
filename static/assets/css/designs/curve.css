@@ -1,0 +1,59 @@
+/* D. Readiness curve */
+@font-face { font-family: Archivo; src: url("../../fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root {
+  --ink: #0c0d10; --ink-2: #59606b; --line: #cdd1d8; --water-1: #f1f2f4; --water-2: #e4e7eb; --water-3: #d6dae0; --land: #f1f2f4; --course: #c91818;
+  --btn: #c91818; --btn-hover: #0c0d10; --band: #0c0d10; --band-ink: #fff; --band-btn: #d81e1e; --band-btn-ink: #fff;
+  --bar-1: #d81e1e; --bar-2: #59606b; --bar-3: #aeb4be; --foot: #0c0d10; --foot-ink: #cdd1d8;
+  --sans: Archivo, "Helvetica Neue", Arial, sans-serif; --radius: 0; --radius-s: 0; --h-weight: 650; --h-track: -.035em;
+}
+h1, h2, .brand { font-stretch: 112%; }
+.shallow .btn:hover { background: #fff; color: #0c0d10; }
+.shallow { border-bottom: 1px solid #3a3f48; }
+.mock td i, .bars i, .gauge { border-color: transparent; border-radius: 0; }
+.mock .cold { background: var(--water-3); }
+
+.readout { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 28px; padding-top: 14px; border-top: 2px solid var(--ink); }
+.readout dt { color: var(--ink-2); font-size: .95rem; }
+.readout dd { font-size: 1.45rem; font-weight: 650; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.readout .ready { color: var(--course); }
+.plot { margin: 34px 0 0 36px; }
+.plot-area { position: relative; height: clamp(300px, 28vw, 400px); border-bottom: 2px solid var(--ink); }
+.plot-area svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; }
+.plot-area path { vector-effect: non-scaling-stroke; }
+.plot .grid { stroke: #dfe2e7; }
+.plot .rest { stroke: #aeb4be; stroke-width: 3; }
+.plot .run { stroke: #d81e1e; stroke-width: 5; }
+.plot .under { fill: #d81e1e; fill-opacity: .1; }
+.plot .seen { clip-path: inset(-10px calc(100% - var(--at)) -10px 0); }
+.plot .alert { position: absolute; inset: auto 0 80%; border-top: 2px dashed var(--ink); }
+.plot-area p { position: absolute; font-size: .95rem; line-height: 20px; white-space: nowrap; }
+.plot-area p b { font-weight: 650; }
+.plot .cursor { position: absolute; left: var(--at); top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ink); }
+.plot .scale span { position: absolute; right: 100%; margin: 0 10px -10px 0; color: var(--ink-2); font-size: .9rem; line-height: 20px; }
+.plot input { display: block; width: calc(100% + 16px); height: 44px; margin: 0 -8px; accent-color: #d81e1e; cursor: ew-resize; }
+.days { display: flex; color: var(--ink-2); font-size: .95rem; }
+.days span { flex: 1; }
+.plot .hint { margin-top: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.stack { display: flex; height: 56px; margin-top: 34px; }
+.stack i { flex: var(--n) 1 0; border-right: 2px solid var(--land); background: var(--c); }
+.why { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 24px; margin-top: 20px; padding: 0; list-style: none; }
+.why strong { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 2.1rem; line-height: 1; letter-spacing: -.03em; font-weight: 650; }
+.why strong::before { content: ""; width: 16px; height: 16px; background: var(--c); }
+.why b { display: block; font-weight: 650; }
+.why span { color: var(--ink-2); }
+.change { padding: 18px 0 14px; border-top: 1px solid var(--ink); }
+.change h3 { margin-bottom: 8px; font-size: 1.2rem; }
+.change p { display: grid; grid-template-columns: minmax(7.5rem, 12.5rem) minmax(0, 1fr) 3.6rem; gap: 14px; align-items: center; max-width: none; min-height: 40px; line-height: 1.3; }
+.change i { position: relative; height: 40px; background: linear-gradient(90deg, transparent calc(36.36% - .5px), #8b929d 0 calc(36.36% + .5px), transparent 0); }
+.change i::after { content: ""; position: absolute; top: 9px; height: 22px; left: var(--from); width: var(--size); background: var(--ink); }
+.change strong { font-size: 1.15rem; font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+.two h3.h-sub { margin-top: 56px; font-size: 1.8rem; font-stretch: 112%; }
+.two h3 + p { margin-top: 14px; }
+.groups { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 16px; align-items: center; max-width: 480px; margin-top: 24px; }
+.groups i { width: var(--size); height: 34px; background: var(--c); }
+.groups b { font-size: 1.25rem; font-weight: 650; }
+.two .hint { margin-top: 12px; }
+@media (max-width: 900px) { .plot-area p.event { display: none; } .readout, .why { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .plot { margin-left: 30px; } .readout dd { font-size: 1.2rem; } .change p { grid-template-columns: 7.2rem minmax(0, 1fr) 3.2rem; gap: 10px; font-size: .95rem; } }

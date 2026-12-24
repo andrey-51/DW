@@ -1,0 +1,15 @@
+# Which home page is live on data-wave.tech?
+#
+# Change the last line of this file to one of these names, then commit to main.
+# The site updates in about a minute. The other pages change their look to match.
+#
+#   chart        the original, drawn like a nautical chart
+#   record       A. Live record
+#   console      B. Operator console
+#   perimeter    C. Inside your perimeter
+#   curve        D. Readiness curve
+#   identity     E. Identity resolution
+#
+# See all of them at https://data-wave.tech/preview/
+
+chart
